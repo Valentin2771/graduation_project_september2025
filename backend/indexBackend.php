@@ -4,6 +4,7 @@ require_once('config.php');
 
 $postPerPage = 6;
 $pageNumber = 1;
+$posts = [];
 
 if(isset($_GET['page']) && is_numeric($_GET['page'])){
     $pageNumber = $_GET['page'];
@@ -28,7 +29,7 @@ $query = "SELECT posts.id, posts.post_title, posts.post_content, posts.image, po
           OFFSET :offset"; 
 
 try{
-    $stmt = $connect->prepare($query);
+    $stmt = @$connect->prepare($query);
     $stmt->bindParam(":offset", $offset, PDO::PARAM_INT);
     $stmt->bindParam(":postPerPage", $postPerPage, PDO::PARAM_INT);
     $stmt->execute();
